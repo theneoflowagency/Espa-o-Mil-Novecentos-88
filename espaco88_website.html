@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Espaço Mil Novecentos 88</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #023d5d;
+      --navy-dark: #012a41;
+      --navy-light: #034e78;
+      --gold: #c8a96e;
+      --gold-light: #e2c99a;
+      --white: #ffffff;
+      --off-white: #f9f6f0;
+      --light-gray: #f2ede6;
+      --text-dark: #1a1a1a;
+      --text-muted: #6b6b6b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: transparent;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(2, 61, 93, 0.97);
+      backdrop-filter: blur(10px);
+      padding: 14px 60px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-reserve {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 10px 22px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .nav-reserve:hover { background: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: var(--navy-dark);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(2,61,93,0.55) 0%, rgba(1,42,65,0.85) 100%),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80') center/cover no-repeat;
+    }
+    .hero-ornament {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 50%, rgba(200,169,110,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; padding: 0 20px; max-width: 900px; }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 10px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+    .hero-title-accent {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.7s forwards;
+    }
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 24px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.9s forwards;
+    }
+    .hero-subtitle {
+      font-size: 0.95rem;
+      font-weight: 300;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.75);
+      max-width: 520px;
+      margin: 0 auto 42px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.1s forwards;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.3s forwards;
+    }
+    .btn-primary {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--navy-dark);
+      background: var(--gold);
+      padding: 16px 36px;
+      text-decoration: none;
+      border: 2px solid var(--gold);
+      transition: all 0.3s;
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+    .btn-outline {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: transparent;
+      padding: 16px 36px;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.5);
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.08);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 38px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.6s forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 42px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { position: relative; }
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-title.light { color: var(--white); }
+    .section-sub {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+    .section-sub.light { color: rgba(255,255,255,0.7); max-width: 600px; }
+    .gold-line {
+      width: 50px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 22px;
+    }
+    .centered { text-align: center; }
+    .centered .gold-line { margin-left: auto; margin-right: auto; }
+    .centered .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* ── ABOUT ── */
+    .about { padding: 120px 60px; background: var(--white); }
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -20px; left: -20px;
+      width: 70%; height: 70%;
+      border: 2px solid var(--gold);
+      z-index: 0;
+    }
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -20px; right: -20px;
+      width: 50%; height: 50%;
+      background: var(--navy);
+      z-index: 0;
+    }
+    .about-img-wrap img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: 30px;
+      left: -30px;
+      z-index: 2;
+      background: var(--navy);
+      color: var(--white);
+      padding: 24px 28px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    .about-badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .about-badge-text {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+    }
+    .about-text { padding-left: 20px; }
+    .about-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      line-height: 1.6;
+      color: var(--navy);
+      border-left: 3px solid var(--gold);
+      padding-left: 22px;
+      margin: 28px 0;
+    }
+    .about-p {
+      font-size: 0.88rem;
+      line-height: 1.95;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .feature-dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--navy);
+      padding: 60px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+    .stat-item { padding: 20px; border-right: 1px solid rgba(255,255,255,0.1); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-top: 8px;
+    }
+
+    /* ── MENU PREVIEW ── */
+    .menu-section {
+      padding: 120px 60px;
+      background: var(--off-white);
+    }
+    .menu-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 56px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 0;
+    }
+    .tab-btn {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      bottom: -1px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+    }
+    .tab-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--gold);
+    }
+    .tab-btn:hover:not(.active) { color: var(--navy); }
+    .menu-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .menu-card {
+      background: var(--white);
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      transition: transform 0.35s, box-shadow 0.35s;
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 48px rgba(2,61,93,0.12);
+    }
+    .menu-card-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .menu-card-body { padding: 26px; }
+    .menu-card-tag {
+      font-size: 0.6rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 6px 0 10px;
+    }
+    .menu-card-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .menu-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--light-gray);
+    }
+    .menu-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .menu-price span { font-size: 0.75rem; color: var(--text-muted); }
+    .menu-cta {
+      text-align: center;
+      margin-top: 56px;
+    }
+
+    /* ── EXPERIENCE / DARK SECTION ── */
+    .experience {
+      background: var(--navy-dark);
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 100%;
+    }
+    .experience-content { max-width: 560px; }
+    .exp-list { margin-top: 36px; }
+    .exp-item {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .exp-icon {
+      width: 44px; height: 44px;
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+    .exp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .exp-desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+    .experience-visual {
+      position: relative;
+      height: 580px;
+    }
+    .exp-img-main {
+      position: absolute;
+      top: 0; right: 0;
+      width: 80%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .exp-img-small {
+      position: absolute;
+      bottom: -30px;
+      left: 0;
+      width: 46%;
+      height: 220px;
+      object-fit: cover;
+      border: 6px solid var(--navy-dark);
+    }
+    .exp-year {
+      position: absolute;
+      top: 30px; left: 0;
+      background: var(--gold);
+      padding: 16px 22px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 120px 60px;
+      background: var(--white);
+      text-align: center;
+    }
+    .testi-grid {
+      max-width: 1100px;
+      margin: 56px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .testi-card {
+      background: var(--off-white);
+      padding: 40px 32px;
+      text-align: left;
+      position: relative;
+    }
+    .testi-quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      line-height: 0.6;
+      color: var(--gold);
+      opacity: 0.3;
+      position: absolute;
+      top: 28px; left: 28px;
+    }
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+      padding-top: 20px;
+    }
+    .testi-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 16px; }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .testi-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .testi-from {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* ── RESERVATION ── */
+    .reservation {
+      background: var(--navy);
+      padding: 100px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .reservation::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=1600&q=60') center/cover no-repeat;
+      opacity: 0.07;
+    }
+    .reservation-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+    .reservation-form {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 12px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 16px 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-group input::placeholder { color: rgba(255,255,255,0.45); }
+    .form-group select option { background: var(--navy); color: var(--white); }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--gold);
+    }
+    .form-submit {
+      padding: 16px 30px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+      white-space: nowrap;
+    }
+    .form-submit:hover { background: var(--gold-light); }
+    .reservation-note {
+      margin-top: 18px;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 1px;
+    }
+
+    /* ── GALLERY STRIP ── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 300px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(2,61,93,0.3);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-dark);
+      padding: 80px 60px 40px;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 56px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand {}
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-tagline {
+      font-size: 0.7rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 22px;
+    }
+    .footer-about {
+      font-size: 0.8rem;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 28px;
+    }
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-heading {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-contact-item {
+      display: flex;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .footer-contact-icon { color: var(--gold); font-size: 0.9rem; flex-shrink: 0; margin-top: 2px; }
+    .footer-hours {
+      background: rgba(255,255,255,0.04);
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row span:last-child { color: rgba(255,255,255,0.75); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 30px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.73rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-bottom a { color: rgba(255,255,255,0.3); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .about-inner { grid-template-columns: 1fr; gap: 60px; }
+      .about-img-wrap { max-width: 520px; margin: 0 auto; }
+      .experience { grid-template-columns: 1fr; }
+      .experience-visual { height: 420px; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr; max-width: 480px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .reservation-form { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      nav.scrolled { padding: 12px 24px; }
+      .nav-links { display: none; }
+      .about { padding: 80px 24px; }
+      .stats-bar { padding: 40px 24px; }
+      .menu-section { padding: 80px 24px; }
+      .experience { padding: 80px 24px; }
+      .testimonials { padding: 80px 24px; }
+      .reservation { padding: 70px 24px; }
+      .reservation-form { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(3, 1fr); height: 200px; }
+      .gallery-item:nth-child(4), .gallery-item:nth-child(5) { display: none; }
+      footer { padding: 60px 24px 30px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .menu-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">Espaço <span>88</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre Nós</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experiência</a></li>
+    <li><a href="#gallery">Galeria</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+  <a href="#reservation" class="nav-reserve">Reservar Mesa</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Lisboa · Desde 1988</p>
+    <h1 class="hero-title">Espaço Mil Novecentos</h1>
+    <span class="hero-title-accent">Oitenta e Oito</span>
+    <div class="hero-divider"></div>
+    <p class="hero-subtitle">Uma experiência gastronómica única, onde a tradição portuguesa encontra a sofisticação contemporânea</p>
+    <div class="hero-actions">
+      <a href="#reservation" class="btn-primary">Reservar Mesa</a>
+      <a href="#menu" class="btn-outline">Ver Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=800&q=80" alt="Interior do restaurante" />
+      <div class="about-badge">
+        <div class="about-badge-num">88</div>
+        <div class="about-badge-text">Anos de história</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-label">A Nossa História</span>
+      <h2 class="section-title">Uma Herança de<br/>Sabor e Tradição</h2>
+      <div class="gold-line"></div>
+      <blockquote class="about-quote">
+        "Cada prato é uma memória, cada refeição é uma história."
+      </blockquote>
+      <p class="about-p">
+        Fundado em 1988, o Espaço Mil Novecentos 88 nasceu do sonho de preservar o melhor da gastronomia portuguesa num ambiente de elegância intemporal. Ao longo de mais de três décadas, tornámo-nos um símbolo da identidade culinária de Lisboa.
+      </p>
+      <p class="about-p">
+        O nosso chef executivo, com formação nas melhores cozinhas da Europa, reinterpreta receitas tradicionais com técnicas modernas, criando uma fusão perfeita entre o passado e o presente.
+      </p>
+      <div class="about-features">
+        <div class="feature-item"><div class="feature-dot"></div>Ingredientes Locais</div>
+        <div class="feature-item"><div class="feature-dot"></div>Vinho Selecionado</div>
+        <div class="feature-item"><div class="feature-dot"></div>Chef Premiado</div>
+        <div class="feature-item"><div class="feature-dot"></div>Ambiente Exclusivo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">35+</div>
+    <div class="stat-label">Anos de Excelência</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">120</div>
+    <div class="stat-label">Lugares Disponíveis</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">48</div>
+    <div class="stat-label">Pratos no Menu</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4.9</div>
+    <div class="stat-label">Avaliação Média</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <span class="section-label">Gastronomia</span>
+    <h2 class="section-title">Os Nossos Destaques</h2>
+    <div class="gold-line" style="margin: 0 auto 16px;"></div>
+    <p class="section-sub" style="margin: 0 auto;">Pratos elaborados com os melhores produtos portugueses, sazonais e de origem controlada</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab-btn active">Entradas</button>
+    <button class="tab-btn">Principais</button>
+    <button class="tab-btn">Sobremesas</button>
+    <button class="tab-btn">Vinhos</button>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80" alt="Amêijoas à Bulhão Pato"/>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Entrada · Clássico</span>
+        <h3 class="menu-card-name">Amêijoas à Bulhão Pato</h3>
+        <p class="menu-card-desc">Amêijoas frescas do Algarve, alho confitado, coentros frescos e azeite virgem extra da região de Trás-os-Montes.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">€18 <span>/ pessoa</span></div>
+          <span style="font-size:0.7rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;">Ver detalhes →</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Bacalhau à Brás"/>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Prato Principal · Assinatura</span>
+        <h3 class="menu-card-name">Bacalhau do Chef 88</h3>
+        <p class="menu-card-desc">Lombo de bacalhau do Porto, confitado lentamente em azeite aromatizado, servido sobre creme de grão e azeitonas Galega.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">€34 <span>/ pessoa</span></div>
+          <span style="font-size:0.7rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;">Ver detalhes →</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" alt="Pastel de Nata Desconstruído"/>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Sobremesa · Exclusivo</span>
+        <h3 class="menu-card-name">Pastel de Nata 88</h3>
+        <p class="menu-card-desc">Releitura contemporânea do ícone português — creme de baunilha de Madagáscar, massa filo caramelizada e gelado de canela.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">€12 <span>/ pessoa</span></div>
+          <span style="font-size:0.7rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;">Ver detalhes →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="menu-cta">
+    <a href="#" class="btn-primary" style="background:var(--navy);border-color:var(--navy);color:var(--white);">Ver Menu Completo</a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="experience-content">
+    <span class="section-label">A Nossa Promessa</span>
+    <h2 class="section-title light">Mais do que<br/>uma Refeição</h2>
+    <div class="gold-line"></div>
+    <p class="section-sub light">Cada visita ao Espaço 88 é uma experiência multissensorial, cuidadosamente orquestrada para superar as suas expectativas.</p>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-icon">🍷</div>
+        <div>
+          <div class="exp-title">Carta de Vinhos Exclusiva</div>
+          <div class="exp-desc">Mais de 200 referências nacionais e internacionais, selecionadas pelo nosso sommelier premiado.</div>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-icon">👨‍🍳</div>
+        <div>
+          <div class="exp-title">Cozinha Aberta</div>
+          <div class="exp-desc">Assista à criação dos pratos diretamente da nossa cozinha panorâmica, uma janela para a arte culinária.</div>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-icon">🎵</div>
+        <div>
+          <div class="exp-title">Música ao Vivo</div>
+          <div class="exp-desc">Às sextas e sábados, fado e jazz ao vivo transformam o jantar numa noite inesquecível.</div>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-icon">🏛️</div>
+        <div>
+          <div class="exp-title">Sala Privada</div>
+          <div class="exp-desc">Espaço exclusivo para eventos privados e jantares de negócios, com capacidade para 30 convidados.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="experience-visual">
+    <img class="exp-img-main" src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=800&q=80" alt="Sala principal"/>
+    <img class="exp-img-small" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=400&q=80" alt="Prato especial"/>
+    <div class="exp-year">1988</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <span class="section-label">Avaliações</span>
+  <h2 class="section-title">O Que Dizem os Nossos Clientes</h2>
+  <div class="gold-line" style="margin:0 auto;"></div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-quote-mark">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Uma experiência verdadeiramente extraordinária. O bacalhau do Chef 88 é simplesmente sublime — voltarei certamente.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://i.pravatar.cc/80?img=47" alt="Ana S."/>
+        <div>
+          <div class="testi-name">Ana Ferreira</div>
+          <div class="testi-from">Lisboa, Portugal</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote-mark">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">A melhor representação da gastronomia portuguesa que já provei. O ambiente é sofisticado e o serviço impecável.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://i.pravatar.cc/80?img=12" alt="Carlos M."/>
+        <div>
+          <div class="testi-name">Carlos Menezes</div>
+          <div class="testi-from">Porto, Portugal</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote-mark">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Jantámos aqui na nossa lua-de-mel e foi perfeito. A sala privada, o fado ao vivo e os pratos... uma noite mágica.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://i.pravatar.cc/80?img=32" alt="Sofia R."/>
+        <div>
+          <div class="testi-name">Sofia & Rui Costa</div>
+          <div class="testi-from">Cascais, Portugal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservation">
+  <div class="reservation-inner">
+    <span class="section-label" style="color:var(--gold);">Reserve Já</span>
+    <h2 class="section-title light">Garantir a Sua Mesa</h2>
+    <div class="gold-line" style="margin:0 auto 16px;"></div>
+    <p class="section-sub light" style="margin:0 auto;">Preencha o formulário e a nossa equipa confirmará a sua reserva em menos de 2 horas</p>
+    <form class="reservation-form">
+      <div class="form-group">
+        <input type="text" placeholder="Nome Completo" />
+      </div>
+      <div class="form-group">
+        <input type="date" style="color:rgba(255,255,255,0.7);colorscheme:dark;" />
+      </div>
+      <div class="form-group">
+        <select>
+          <option value="">Nº de Pessoas</option>
+          <option>1 Pessoa</option>
+          <option>2 Pessoas</option>
+          <option>3–4 Pessoas</option>
+          <option>5–6 Pessoas</option>
+          <option>7+ Pessoas</option>
+        </select>
+      </div>
+      <button type="submit" class="form-submit">Reservar</button>
+    </form>
+    <p class="reservation-note">Ou ligue-nos: +351 21 000 0088 · Disponível das 10h às 22h</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery" id="gallery">
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=75" alt="Restaurante"/></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=75" alt="Chef"/></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&q=75" alt="Interior"/></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500&q=75" alt="Vinhos"/></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=500&q=75" alt="Prato"/></div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Espaço Mil Novecentos <span>88</span></div>
+      <div class="footer-tagline">Lisboa · Desde 1988</div>
+      <p class="footer-about">Um restaurante de referência no coração de Lisboa, dedicado à excelência gastronómica portuguesa e a experiências inesquecíveis.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">tw</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Navegação</div>
+      <ul class="footer-links">
+        <li><a href="#about">Sobre Nós</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#experience">Experiência</a></li>
+        <li><a href="#gallery">Galeria</a></li>
+        <li><a href="#reservation">Reservas</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Horário</div>
+      <div class="footer-hours">
+        <div class="hours-row"><span>Seg – Qua</span><span>12h – 22h</span></div>
+        <div class="hours-row"><span>Qui – Sex</span><span>12h – 23h</span></div>
+        <div class="hours-row"><span>Sábado</span><span>12h – 23h30</span></div>
+        <div class="hours-row"><span>Domingo</span><span>12h – 21h</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Contacto</div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">📍</span>
+        <span>Rua do Espaço Novecentos, 88<br/>1200-000 Lisboa, Portugal</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">📞</span>
+        <span>+351 21 000 0088</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">✉️</span>
+        <span>reservas@espaco88.pt</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">🌐</span>
+        <span>www.espaco88.pt</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Espaço Mil Novecentos 88. Todos os direitos reservados.</span>
+    <span>
+      <a href="#">Política de Privacidade</a> &nbsp;·&nbsp;
+      <a href="#">Termos de Uso</a> &nbsp;·&nbsp;
+      <a href="#">Cookies</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Menu tabs
+  const tabs = document.querySelectorAll('.tab-btn');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.menu-card, .testi-card, .exp-item, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
